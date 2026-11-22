@@ -1,0 +1,420 @@
+/* =====================================================================
+   Animasjonslekeplassen: små eksempler fra animasjonsguiden.
+   ===================================================================== */
+
+/* ---------- Oppsett av siden ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: #efe6da;
+}
+
+body {
+    margin: 0 auto;
+    max-width: 800px;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #2b1d14;
+}
+
+a {
+    color: #a14f14;
+}
+
+.tips {
+    padding: 10px 15px;
+    border-radius: 10px;
+    background-color: #fff1c9;
+    font-size: 0.9rem;
+}
+
+.demo {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #fffaf3;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.demo h2 {
+    margin-top: 0;
+}
+
+.rad {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 20px;
+}
+
+
+/* ---------- Kappløp: timing-funksjoner (del 2) ---------- */
+
+.bane {
+    margin-bottom: 12px;
+}
+
+.bane code {
+    font-size: 0.85rem;
+}
+
+.spor {
+    container-type: inline-size;      /* så ballen kan måle hvor lang banen er (cqw) */
+    height: 30px;
+    background-color: #f6e3cc;
+    border-radius: 15px;
+}
+
+.ball {
+    display: block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #c4621b;
+    animation: lop 3s infinite;
+    animation-timing-function: var(--timing);   /* hver ball har sin egen */
+}
+
+@keyframes lop {
+    0%, 15% {
+        translate: 0 0;
+    }
+    85%, 100% {
+        translate: calc(100cqw - 30px) 0;   /* helt til enden av banen */
+    }
+}
+
+
+/* ---------- Transform (del 3) ---------- */
+
+.bokser {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 20px;
+}
+
+.boks {
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
+    background-color: #c4621b;
+    color: white;
+    transition: translate 0.3s, rotate 0.3s, scale 0.3s;
+}
+
+.boks code {
+    font-size: 0.8rem;
+}
+
+.flytt:hover,
+.flytt:focus {
+    translate: 20px -10px;
+}
+
+.snu:hover,
+.snu:focus {
+    rotate: 45deg;
+}
+
+.skaler:hover,
+.skaler:focus {
+    scale: 1.3;
+}
+
+.alle:hover,
+.alle:focus {
+    translate: 0 -10px;
+    rotate: -10deg;
+    scale: 1.2;
+}
+
+.dor {
+    background-color: #8a5530;
+    transform-origin: var(--origo);
+    animation: sving 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes sving {
+    to {
+        rotate: 60deg;
+    }
+}
+
+
+/* ---------- Laste-animasjoner (del 4) ---------- */
+
+.snurr {
+    width: 48px;
+    height: 48px;
+    border: 6px solid #f6e3cc;
+    border-top-color: #c4621b;        /* bare én fjerdedel har farge */
+    border-radius: 50%;
+    animation: snurr 0.8s linear infinite;
+}
+
+@keyframes snurr {
+    to {
+        rotate: 360deg;
+    }
+}
+
+.prikker {
+    display: flex;
+    gap: 8px;
+}
+
+.prikker span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #c4621b;
+    animation: hopp 0.5s ease-in-out infinite alternate;
+}
+
+.prikker span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.prikker span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes hopp {
+    from {
+        translate: 0 0;
+        opacity: 0.4;
+    }
+    to {
+        translate: 0 -12px;
+        opacity: 1;
+    }
+}
+
+
+/* ---------- Rist ved feil (del 4) ---------- */
+
+.skjema {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 300px;
+}
+
+.skjema input {
+    padding: 10px;
+    border: 2px solid #8a5530;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.skjema input:user-invalid {
+    border-color: #c0392b;
+    background-color: #fdecea;
+    animation: rist 0.4s ease-in-out;
+}
+
+@keyframes rist {
+    0%, 100% {
+        translate: 0 0;
+    }
+    20%, 60% {
+        translate: -8px 0;
+    }
+    40%, 80% {
+        translate: 8px 0;
+    }
+}
+
+
+/* ---------- Lik-knapp (del 4) ---------- */
+
+.lik {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border: 2px solid #c4621b;
+    border-radius: 999px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+}
+
+.lik input {
+    position: absolute;               /* skjul avkrysningsboksen, men ... */
+    opacity: 0;                       /* ... la den fortsatt virke med tastaturet */
+}
+
+.lik:has(input:focus-visible) {
+    outline: 3px solid #2b1d14;
+    outline-offset: 2px;
+}
+
+.lik span {
+    display: inline-block;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #ccb8a8;
+    transition: color 0.2s;
+}
+
+.lik input:checked + span {
+    color: #d6336c;
+    animation: pop 0.4s ease-out;
+}
+
+@keyframes pop {
+    50% {
+        scale: 1.6;
+    }
+}
+
+
+/* ---------- Hoppende ball (del 8) ---------- */
+
+.sprett-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 220px;
+}
+
+.sprett-ball {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #c4621b;
+    transform-origin: bottom center;
+    animation: sprett 1s infinite;
+}
+
+@keyframes sprett {
+    0%, 100% {
+        translate: 0 -150px;
+        scale: 1 1;
+        animation-timing-function: ease-in;     /* faller fortere og fortere */
+    }
+    45% {
+        translate: 0 0;
+        scale: 0.9 1.1;                         /* strekkes litt i fart */
+        animation-timing-function: linear;
+    }
+    55% {
+        translate: 0 0;
+        scale: 1.3 0.7;                         /* klemmes flat mot bakken */
+        animation-timing-function: ease-out;    /* bremser opp på vei opp */
+    }
+    65% {
+        scale: 1 1;
+    }
+}
+
+.sprett-skygge {
+    width: 60px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.3);
+    animation: skygge 1s infinite;
+}
+
+@keyframes skygge {
+    0%, 100% {
+        scale: 0.4;
+        opacity: 0.4;
+        animation-timing-function: ease-in;
+    }
+    50% {
+        scale: 1;
+        opacity: 1;
+        animation-timing-function: ease-out;
+    }
+}
+
+
+/* ---------- Skrivemaskin (del 8) ---------- */
+
+.skrivemaskin {
+    width: 26ch;                      /* 26 tegn bred: like lang som teksten */
+    font-family: "Courier New", monospace;
+    font-size: 1.5rem;
+    white-space: nowrap;              /* ikke del teksten på flere linjer */
+    overflow: hidden;                 /* skjul det som ikke er «skrevet» ennå */
+    border-right: 3px solid;          /* markøren */
+    animation:
+        skriv 5s steps(26) infinite,
+        blink 0.7s step-end infinite;
+}
+
+@keyframes skriv {
+    0% {
+        width: 0;
+    }
+    50%, 100% {
+        width: 26ch;
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+
+/* ---------- 3D-kort som følger musen (del 8) ---------- */
+
+.tilt-scene {
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    perspective: 800px;               /* hvor langt unna «kameraet» står */
+}
+
+.tilt-kort {
+    width: 260px;
+    padding: 30px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    background-image:
+        radial-gradient(circle at calc((var(--x, 0) + 0.5) * 100%) calc((var(--y, 0) + 0.5) * 100%), rgba(255, 255, 255, 0.4), transparent 60%),
+        linear-gradient(135deg, #c4621b, #6b3f22);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    transform:
+        rotateX(calc(var(--y, 0) * -25deg))
+        rotateY(calc(var(--x, 0) * 25deg));
+    transition: transform 0.15s ease-out;
+}
+
+.tilt-kort span {
+    font-size: 3rem;
+}
+
+.tilt-kort h3 {
+    margin: 10px 0 0;
+}
+
+.tilt-kort p {
+    margin: 0;
+}
+
+
+/* ---------- Mindre bevegelse (del 9) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

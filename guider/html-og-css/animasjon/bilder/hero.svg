@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500">
+<style>
+    /* Dampen stiger opp fra koppen og blir borte. Se del 8 i guiden. */
+    .damp {
+        animation: damp 3s ease-in-out infinite;
+    }
+
+    .damp-2 {
+        animation-delay: 1s;
+    }
+
+    .damp-3 {
+        animation-delay: 2s;
+    }
+
+    @keyframes damp {
+        0% {
+            translate: 0 20px;
+            opacity: 0;
+        }
+        30% {
+            opacity: 0.8;
+        }
+        100% {
+            translate: 0 -40px;
+            opacity: 0;
+        }
+    }
+
+    /* Ingen damp for dem som har bedt om mindre bevegelse */
+    @media (prefers-reduced-motion: reduce) {
+        .damp {
+            animation: none;
+            opacity: 0.8;
+        }
+    }
+</style>
+<rect width="1600" height="500" fill="#e9c9a3"/>
+<rect y="360" width="1600" height="140" fill="#8a5a3b"/>
+<rect y="360" width="1600" height="12" fill="#a8734f"/>
+<rect x="1180" y="60" width="300" height="220" rx="10" fill="#cfe4ef" stroke="#fffaf3" stroke-width="14"/>
+<line x1="1330" y1="60" x2="1330" y2="280" stroke="#fffaf3" stroke-width="10"/>
+<line x1="1180" y1="170" x2="1480" y2="170" stroke="#fffaf3" stroke-width="10"/>
+<ellipse cx="760" cy="372" rx="190" ry="26" fill="#f4ede4"/>
+<path d="M630 200 L890 200 L860 360 Q760 385 660 360 Z" fill="#fffaf3"/>
+<path d="M890 230 Q960 230 950 280 Q940 330 870 325" fill="none" stroke="#fffaf3" stroke-width="22"/>
+<ellipse cx="760" cy="203" rx="130" ry="16" fill="#5a3825"/>
+<path class="damp" d="M700 170 Q680 140 705 110 Q730 80 705 50" fill="none" stroke="#fffaf3" stroke-width="10" stroke-linecap="round" opacity="0"/>
+<path class="damp damp-2" d="M760 170 Q740 140 765 110 Q790 80 765 50" fill="none" stroke="#fffaf3" stroke-width="10" stroke-linecap="round" opacity="0"/>
+<path class="damp damp-3" d="M820 170 Q800 140 825 110 Q850 80 825 50" fill="none" stroke="#fffaf3" stroke-width="10" stroke-linecap="round" opacity="0"/>
+<circle cx="300" cy="350" r="60" fill="#c98a4b"/>
+<circle cx="300" cy="350" r="40" fill="none" stroke="#8a5a3b" stroke-width="8"/>
+<circle cx="300" cy="350" r="18" fill="none" stroke="#8a5a3b" stroke-width="8"/>
+</svg>

@@ -768,6 +768,8 @@ Vil du se hvordan du gjør en hel nettside responsiv, steg for steg? Se [Vi lage
 
 Vil du ha en «hamburgermeny» ☰ som popper opp på mobil? Se [Hamburgermeny uten JavaScript](hamburgermeny/README.md).
 
+Vil du at knapper, menyer og andre ting på siden skal bevege seg? Se [Animasjon med CSS](animasjon/README.md).
+
 ---
 
 ## 11. Finn feil med utviklerverktøyene

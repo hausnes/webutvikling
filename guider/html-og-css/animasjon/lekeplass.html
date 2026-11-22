@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animasjonslekeplassen</title>
+    <link rel="stylesheet" href="lekeplass.css">
+</head>
+<body>
+    <header>
+        <h1>Animasjonslekeplassen</h1>
+        <p>Små eksempler fra <a href="https://github.com/hausnes/webutvikling/blob/main/guider/html-og-css/animasjon/README.md">animasjonsguiden</a>. Høyreklikk og velg <strong>Inspiser</strong> for å se koden bak hvert eksempel, eller åpne <a href="lekeplass.css">lekeplass.css</a>.</p>
+        <p class="tips">Ser du ingen bevegelse? Da har du kanskje slått på «redusert bevegelse» i Windows, macOS eller på mobilen. Denne siden respekterer det, slik guiden anbefaler.</p>
+    </header>
+
+    <main>
+        <!-- ===== Timing-funksjoner (del 2) ===== -->
+        <section class="demo" id="timing">
+            <h2>Kappløp: timing-funksjoner</h2>
+            <p>Alle ballene bruker like lang tid, men de <em>fordeler farten</em> ulikt underveis.</p>
+            <div class="kapplop">
+                <div class="bane"><code>linear</code><div class="spor"><span class="ball" style="--timing: linear"></span></div></div>
+                <div class="bane"><code>ease</code><div class="spor"><span class="ball" style="--timing: ease"></span></div></div>
+                <div class="bane"><code>ease-in</code><div class="spor"><span class="ball" style="--timing: ease-in"></span></div></div>
+                <div class="bane"><code>ease-out</code><div class="spor"><span class="ball" style="--timing: ease-out"></span></div></div>
+                <div class="bane"><code>ease-in-out</code><div class="spor"><span class="ball" style="--timing: ease-in-out"></span></div></div>
+                <div class="bane"><code>cubic-bezier(...)</code><div class="spor"><span class="ball" style="--timing: cubic-bezier(0.3, 1.6, 0.6, 1)"></span></div></div>
+            </div>
+        </section>
+
+        <!-- ===== Transform (del 3) ===== -->
+        <section class="demo" id="transform">
+            <h2>Transform</h2>
+            <p>Hold musen over en boks (eller trykk <kbd>Tab</kbd> til den).</p>
+            <div class="bokser">
+                <div class="boks flytt" tabindex="0"><code>translate</code></div>
+                <div class="boks snu" tabindex="0"><code>rotate</code></div>
+                <div class="boks skaler" tabindex="0"><code>scale</code></div>
+                <div class="boks alle" tabindex="0"><code>alle tre</code></div>
+            </div>
+            <h3><code>transform-origin</code>: hvor er hengslet?</h3>
+            <div class="bokser">
+                <div class="boks dor" style="--origo: center"><code>center</code></div>
+                <div class="boks dor" style="--origo: left"><code>left</code></div>
+                <div class="boks dor" style="--origo: top left"><code>top left</code></div>
+            </div>
+        </section>
+
+        <!-- ===== Laste-animasjoner (del 4) ===== -->
+        <section class="demo" id="laster">
+            <h2>Laster ...</h2>
+            <div class="rad">
+                <div class="snurr" role="status" aria-label="Laster"></div>
+                <div class="prikker" role="status" aria-label="Laster"><span></span><span></span><span></span></div>
+            </div>
+        </section>
+
+        <!-- ===== Rist feltet (del 4) ===== -->
+        <section class="demo" id="rist">
+            <h2>Rist ved feil</h2>
+            <p>Skriv noe som <em>ikke</em> er en e-postadresse, og klikk utenfor feltet.</p>
+            <form class="skjema">
+                <label for="epost">E-post</label>
+                <input type="email" id="epost" required placeholder="navn@example.com">
+            </form>
+        </section>
+
+        <!-- ===== Lik-knapp (del 4) ===== -->
+        <section class="demo" id="lik">
+            <h2>Lik-knapp</h2>
+            <p>Klikk på hjertet.</p>
+            <label class="lik">
+                <input type="checkbox">
+                <span aria-hidden="true">♥</span>
+                Lik
+            </label>
+        </section>
+
+        <!-- ===== Hoppende ball (del 8) ===== -->
+        <section class="demo" id="sprett">
+            <h2>Hoppende ball</h2>
+            <div class="sprett-scene">
+                <div class="sprett-ball"></div>
+                <div class="sprett-skygge"></div>
+            </div>
+        </section>
+
+        <!-- ===== Skrivemaskin (del 8) ===== -->
+        <section class="demo" id="skrivemaskin">
+            <h2>Skrivemaskin</h2>
+            <p class="skrivemaskin">Velkommen til Kaffekroken!</p>
+        </section>
+
+        <!-- ===== 3D-kort (del 8, med litt JavaScript) ===== -->
+        <section class="demo" id="tilt">
+            <h2>3D-kort som følger musen</h2>
+            <p>Beveg musen over kortet. Dette eksempelet bruker litt JavaScript.</p>
+            <div class="tilt-scene">
+                <div class="tilt-kort">
+                    <span aria-hidden="true">☕</span>
+                    <h3>Dagens kaffe</h3>
+                    <p>Etiopia, lys brent</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const kort = document.querySelector(".tilt-kort");
+
+        kort.addEventListener("mousemove", (e) => {
+            const boks = kort.getBoundingClientRect();
+            kort.style.setProperty("--x", (e.clientX - boks.left) / boks.width - 0.5);
+            kort.style.setProperty("--y", (e.clientY - boks.top) / boks.height - 0.5);
+        });
+
+        kort.addEventListener("mouseleave", () => {
+            kort.style.setProperty("--x", 0);
+            kort.style.setProperty("--y", 0);
+        });
+    </script>
+</body>
+</html>

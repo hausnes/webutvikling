@@ -1,0 +1,543 @@
+/* =====================================================================
+   Kaffekroken, med animasjoner.
+   Det meste her er likt som i ikon-guiden. Alt som har med animasjon
+   å gjøre, er merket med hvilken del av animasjonsguiden det hører til.
+   ===================================================================== */
+
+/* ---------- Grunnoppsett ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: #efe6da;
+}
+
+body {
+    margin: 0 auto;
+    max-width: 1000px;
+    background-color: #fffaf3;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #2b1d14;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+main,
+footer {
+    padding: 20px;
+}
+
+.hero img {
+    border-radius: 10px;
+}
+
+.hero h1 {
+    margin: 20px 0 10px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 0 20px;
+}
+
+footer {
+    background-color: #3b2a20;
+    color: white;
+    text-align: center;
+}
+
+.ikon {
+    width: 1.2em;
+    height: 1.2em;
+    flex-shrink: 0;
+}
+
+/* ---------- Toppen: logo og knapper ---------- */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #3b2a20;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.knapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    background-color: #c4621b;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ---------- Kort ---------- */
+
+.kort-liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.kort {
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.kort .ikon {
+    width: 64px;
+    height: 64px;
+    padding: 15px;
+    border-radius: 50%;
+    background-color: #f6e3cc;
+    color: #8a5530;
+}
+
+.kort h3 {
+    margin: 10px 0 5px;
+}
+
+.kort p {
+    margin: 0;
+}
+
+/* ---------- Melding og kontaktinfo ---------- */
+
+.nyhet {
+    padding: 10px 15px;
+    border-radius: 10px;
+    background-color: #fff1c9;
+}
+
+.info {
+    list-style: none;
+    padding: 0;
+}
+
+.info li,
+.info a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info li {
+    margin-bottom: 10px;
+}
+
+.info .ikon {
+    color: #c4621b;
+}
+
+.info a {
+    color: #2b1d14;
+}
+
+/* ---------- Ofte stilte spørsmål (details og summary) ---------- */
+
+.faq {
+    margin-bottom: 10px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;                 /* fjern den vanlige trekanten */
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;                    /* ... også i Safari */
+}
+
+.faq summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #c4621b;
+}
+
+.faq p {
+    margin: 0;
+    padding: 0 20px 15px;
+}
+
+/* ---------- Hamburgermenyen (fra hamburgermeny-guiden) ---------- */
+
+.meny-knapp,
+.lukk-knapp {
+    display: flex;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.75rem;
+    cursor: pointer;
+}
+
+#meny {
+    margin: 0;
+    margin-left: auto;
+    height: 100%;
+    width: 250px;
+    max-width: 80%;
+    padding: 20px;
+    border: none;
+    background-color: #3b2a20;
+}
+
+#meny:popover-open {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#meny a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.25rem;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#meny a:hover {
+    background-color: #5a4334;
+}
+
+.lukk-knapp {
+    align-self: flex-end;
+}
+
+#meny::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+
+/* =====================================================================
+   ANIMASJONER
+   ===================================================================== */
+
+/* ---------- Del 2: transition på knappen ---------- */
+
+.knapp {
+    transition: background-color 0.2s, translate 0.2s, box-shadow 0.2s;
+}
+
+.knapp:hover,
+.knapp:focus-visible {
+    background-color: #a14f14;
+    translate: 0 -2px;                /* knappen løfter seg litt */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.knapp:active {
+    translate: 0 0;                   /* ... og trykkes ned når du klikker */
+    box-shadow: none;
+}
+
+.knapp .ikon {
+    transition: translate 0.2s;
+}
+
+.knapp:hover .ikon {
+    translate: 4px 0;                 /* pilen dytter seg litt fram */
+}
+
+.info a {
+    transition: color 0.2s;
+}
+
+.info a:hover {
+    color: #c4621b;
+}
+
+/* ---------- Del 3: kortene løfter seg ---------- */
+
+.kort {
+    transition: translate 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.kort:hover {
+    translate: 0 -6px;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.kort .ikon {
+    transition: rotate 0.3s, scale 0.3s;
+}
+
+.kort:hover .ikon {
+    rotate: -10deg;
+    scale: 1.1;
+}
+
+/* ---------- Del 4: teksten i toppen glir inn når siden lastes ---------- */
+
+@keyframes inn-nedenfra {
+    from {
+        opacity: 0;
+        translate: 0 20px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.hero h1,
+.hero p,
+.hero .knapp {
+    animation: inn-nedenfra 0.6s ease-out backwards;
+}
+
+.hero p {
+    animation-delay: 0.15s;
+}
+
+.hero .knapp {
+    animation-delay: 0.3s;
+}
+
+/* ---------- Del 4: kaken vrikker for å få oppmerksomhet ---------- */
+
+@keyframes vrikk {
+    0%, 100% {
+        rotate: 0deg;
+    }
+    25% {
+        rotate: -15deg;
+    }
+    75% {
+        rotate: 15deg;
+    }
+}
+
+.nyhet span {
+    display: inline-block;            /* transform virker ikke på inline-elementer */
+    animation: vrikk 0.6s ease-in-out 1s 3;
+}
+
+/* ---------- Del 5: menyen glir inn, og bakgrunnen tones inn ---------- */
+
+#meny {
+    transition: translate 0.3s, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+    translate: 100% 0;
+}
+
+#meny:popover-open {
+    translate: 0 0;
+}
+
+@starting-style {
+    #meny:popover-open {
+        translate: 100% 0;
+    }
+}
+
+#meny::backdrop {
+    background-color: rgba(0, 0, 0, 0);
+    transition: background-color 0.3s, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+}
+
+#meny:popover-open::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+@starting-style {
+    #meny:popover-open::backdrop {
+        background-color: rgba(0, 0, 0, 0);
+    }
+}
+
+/* Lenkene kommer inn én etter én */
+
+#meny a {
+    transition:
+        opacity 0.3s var(--forsinkelse, 0s),
+        translate 0.3s var(--forsinkelse, 0s),
+        background-color 0.2s;
+}
+
+@starting-style {
+    #meny:popover-open a {
+        opacity: 0;
+        translate: 30px 0;
+    }
+}
+
+#meny a:nth-of-type(1) { --forsinkelse: 0.10s; }
+#meny a:nth-of-type(2) { --forsinkelse: 0.15s; }
+#meny a:nth-of-type(3) { --forsinkelse: 0.20s; }
+#meny a:nth-of-type(4) { --forsinkelse: 0.25s; }
+#meny a:nth-of-type(5) { --forsinkelse: 0.30s; }
+
+/* ---------- Del 5: pluss blir til kryss i spørsmålene ---------- */
+
+.faq summary::after {
+    transition: rotate 0.3s;
+}
+
+.faq[open] summary::after {
+    rotate: 45deg;                    /* + vridd 45 grader blir × */
+}
+
+/* Bonus: svaret glir ned. Virker foreløpig bare i Chrome og Edge. */
+
+:root {
+    interpolate-size: allow-keywords; /* gjør det mulig å animere til height: auto */
+}
+
+.faq::details-content {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.3s, content-visibility 0.3s allow-discrete;
+}
+
+.faq[open]::details-content {
+    height: auto;
+}
+
+/* ---------- Del 6: myk scrolling ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* ---------- Del 6: linje øverst som viser hvor langt du har lest ---------- */
+
+.fremdrift {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    height: 5px;
+    background-color: #c4621b;
+    scale: 0 1;                       /* 0 % bred til å begynne med */
+    transform-origin: left;           /* voks fra venstre */
+}
+
+@keyframes fyll {
+    to {
+        scale: 1 1;
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    .fremdrift {
+        animation: fyll linear both;
+        animation-timeline: scroll(); /* scrollingen styrer animasjonen */
+    }
+}
+
+/* ---------- Del 6: ting som dukker opp når du scroller ---------- */
+
+@keyframes dukk-opp {
+    from {
+        opacity: 0;
+        scale: 0.8;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .dukk-opp {
+            animation: dukk-opp linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+    }
+}
+
+/* ---------- Del 7: myke overganger mellom sidene ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+header {
+    view-transition-name: topp;       /* toppen står stille, resten tones over */
+}
+
+/* ---------- Del 8: kaffekoppen i logoen vrikker ---------- */
+
+.logo .ikon {
+    transform-origin: bottom center;  /* vipp rundt bunnen av koppen */
+}
+
+.logo:hover .ikon {
+    animation: vrikk 0.5s ease-in-out;
+}
+
+/* ---------- Store skjermer: vanlig meny (fra hamburgermeny-guiden) ---------- */
+
+@media (min-width: 800px) {
+    .meny-knapp,
+    .lukk-knapp {
+        display: none;
+    }
+
+    #meny {
+        display: flex;
+        gap: 20px;
+        position: static;
+        width: auto;
+        height: auto;
+        padding: 0;
+        background: none;
+        translate: none;
+        transition: none;
+    }
+
+    #meny a {
+        font-size: 1rem;
+        padding: 5px;
+    }
+}
+
+/* ---------- Del 9: sikkerhetsnett for dem som vil ha mindre bevegelse ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after,
+    ::backdrop {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+}
