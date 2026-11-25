@@ -98,7 +98,7 @@ Nettsiden skal oppfylle grunnleggende krav til universell utforming:
 
 ### JavaScript og AI
 - JavaScript er ikke et krav, men det er lov å bruke dersom du forstår det du har laget.
-- Du kan bruke kode du finner andre steder og ta hjelp av AI, men **du må forstå og kunne forklare all koden** på nettsiden din. Oppgi hvor du har hentet inspirasjon og kode fra.
+- Du kan bruke kode du finner andre steder og ta hjelp av AI, men **du må forstå og kunne forklare all koden** på nettsiden din, **og du må kunne gjøre endringer i den selv, uten AI**. I fagsamtalen skal du kode foran faglærer. Oppgi hvor du har hentet inspirasjon og kode fra.
 
 ---
 
@@ -109,14 +109,16 @@ Etter arbeidsperioden skal du ha en **fagsamtale** med faglærer. Nettsiden tren
 I fagsamtalen skal du:
 1. **Vise frem** nettsiden og fortelle kort om den.
 2. **Forklare** hva du har gjort, hvordan og hvorfor. Både koden og designvalgene.
-3. **Gjøre endringer** foran faglærer, for eksempel:
+3. **Gjøre endringer og legge til noe nytt** foran faglærer. Faglærer velger oppgaven. Du får ikke bruke AI, men du kan bruke guidene, [MDN](https://developer.mozilla.org/), [W3Schools](https://www.w3schools.com/) og utviklerverktøyene i nettleseren. Eksempler på oppgaver:
    - Endre layouten i en seksjon med Flexbox eller Grid
    - Legge til en ny underside og koble den til navigasjonen
    - Rette en feil eller forbedre noe som ikke oppfyller kravene til universell utforming
    - Gjøre en del av siden mer tilpasset mobil
    - Committe og pushe endringen, og vise at den blir publisert
 
-**Tips:** Lag heller en enklere nettside som du forstår godt, enn en avansert nettside du ikke klarer å forklare.
+Den praktiske delen er en sentral del av vurderingen. Det er ikke nok å kunne forklare koden. Du må også vise at du kan bruke det du har lært.
+
+**Tips:** Lag heller en enklere nettside som du forstår godt, enn en avansert nettside du ikke klarer å forklare eller endre på selv.
 
 ---
 
@@ -176,10 +178,10 @@ Oppgaven dekker disse kompetansemålene fra [Vg1 informasjonsteknologi og mediep
 
 ### 7. Fagsamtale, feilsøking og forståelse (KM5, KM8)
 - Du forklarer koden din selvstendig og med riktige faguttrykk (element, attributt, selektor, egenskap, forelder/barn og så videre).
-- Du gjør endringer i koden foran faglærer på en trygg og selvstendig måte.
+- Du gjør endringer i eksisterende kode **og implementerer noe nytt** (for eksempel en ny seksjon, en ny layout eller mobiltilpasning) foran faglærer. Du jobber selvstendig og uten AI, og får det til å fungere.
 - Du feilsøker systematisk, for eksempel med utviklerverktøyene i nettleseren (inspisere elementer, se overstyrte regler, teste mobilvisning) og validatoren.
 - Du kan reflektere over hva som fungerte bra, hva som var utfordrende, og hva du ville gjort annerledes.
 
 ---
 
-**Kort oppsummert:** Høy måloppnåelse handler om at du har laget en ryddig, tilgjengelig og gjennomtenkt nettside, og at du **forstår og kan forklare** hva du har gjort, hvorfor og hvordan.
+**Kort oppsummert:** Høy måloppnåelse handler om at du har laget en ryddig, tilgjengelig og gjennomtenkt nettside, at du **forstår og kan forklare** hva du har gjort, hvorfor og hvordan, og at du **selv kan endre og bygge videre på koden** foran faglærer.
