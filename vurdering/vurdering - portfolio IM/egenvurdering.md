@@ -1,4 +1,4 @@
-# Egenvurdering – Nettsiden din (10 min)
+# Egenvurdering – Nettsiden din (5-10 min)
 
 Du skal lage et skjermopptak ved hjelp av OBS Studio der du presenterer og vurderer ditt eget nettside-prosjekt. Gjennom videoen skal du vise hva du har laget, forklare hvordan du har gjort det, begrunne valgene dine og reflektere over egen læring.
 
