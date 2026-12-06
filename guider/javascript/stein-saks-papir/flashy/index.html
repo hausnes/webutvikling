@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stein, saks, papir – best av flere runder</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Stein, saks, papir</h1>
+
+        <!-- 1. Oppsett: velg hvor mange runder kampen skal vare -->
+        <section id="oppsett">
+            <label for="antallRunder">Hvor lang skal kampen være?</label>
+            <select id="antallRunder">
+                <option value="3">Best av 3</option>
+                <option value="5">Best av 5</option>
+                <option value="7">Best av 7</option>
+            </select>
+            <button id="startKnapp">Start kampen</button>
+        </section>
+
+        <!-- 2. Selve spillet. Skjult til kampen starter. -->
+        <section id="spillet" hidden>
+            <div id="poengtavle">
+                <div class="spiller">
+                    <span class="navn">Du</span>
+                    <span class="poeng" id="poengDegTekst">0</span>
+                </div>
+                <span id="rundeTekst">Best av 3</span>
+                <div class="spiller">
+                    <span class="navn">Datamaskinen</span>
+                    <span class="poeng" id="poengDatamaskinTekst">0</span>
+                </div>
+            </div>
+
+            <div id="arena">
+                <div class="hand" id="dinHand">
+                    <img id="dinHandBilde" src="bilder/stein.svg" alt="Din hånd">
+                </div>
+                <span class="mot">mot</span>
+                <div class="hand" id="datamaskinHand">
+                    <img id="datamaskinHandBilde" src="bilder/stein.svg" alt="Datamaskinens hånd">
+                </div>
+            </div>
+
+            <p id="utskrift">Velg stein, saks eller papir!</p>
+
+            <div id="valg">
+                <img id="stein" src="bilder/stein.svg" alt="Stein">
+                <img id="saks" src="bilder/saks.svg" alt="Saks">
+                <img id="papir" src="bilder/papir.svg" alt="Papir">
+            </div>
+
+            <p id="historikk"></p>
+        </section>
+
+        <!-- 3. Slutt: hvem vant hele kampen? Skjult til kampen er over. -->
+        <section id="slutt" hidden>
+            <h2 id="vinnerTekst"></h2>
+            <p id="sluttPoeng"></p>
+            <button id="igjenKnapp">Spill igjen</button>
+        </section>
+    </main>
+</body>
+</html>

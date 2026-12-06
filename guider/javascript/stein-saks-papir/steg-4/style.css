@@ -1,0 +1,52 @@
+/* Hele siden: midtstill boksen både bortover og nedover */
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #eef2f7;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Den hvite boksen i midten */
+main {
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* De tre bildene skal ligge ved siden av hverandre */
+#valg {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+#valg img {
+    width: 80px;
+    height: 80px;
+    padding: 15px;
+    border: 3px solid #dde3ea;
+    border-radius: 12px;
+}
+
+/* Her skal vi skrive ut tekst med JavaScript senere */
+#utskrift {
+    margin-top: 25px;
+    font-size: 1.2em;
+}
+
+/* Nytt i steg 2: vis at bildene kan klikkes på */
+#valg img {
+    cursor: pointer;
+}
+
+#valg img:hover {
+    border-color: #4a7bd0;
+    background-color: #f2f6fd;
+}

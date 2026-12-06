@@ -23,6 +23,8 @@ Dette er et forsøk på å samle guider, oppgaver, løsningsforslag og eksempler
     - Runde 2: funksjoner, parametere og `return`. [Les guide](./guider/introduksjonskurs-js/js-bare-node/js_runde_2_funksjoner.md) · [Oppgaver](./guider/introduksjonskurs-js/js-bare-node/js_runde_2_funksjoner_oppgaver.md)
     - Runde 3: objekter, arrays og løkker gjennom lister med objekter. [Les guide](./guider/introduksjonskurs-js/js-bare-node/js_runde_3_objekter_arrays.md) · [Oppgaver](./guider/introduksjonskurs-js/js-bare-node/js_runde_3_objekter_arrays_oppgaver.md)
 - **JS i nettleseren**, med HTML og CSS: lær å bruke JS til å endre nettsider. Temaene er DOM, variabler, kontrollstrukturer, funksjoner, arrays og objekter, hendelser, skjemaer, henting av data med `fetch` og array-metoder som `filter`, `map` og `reduce`. [Les guide](./guider/introduksjonskurs-js/00-oversikt.md)
+- **Stein, saks, papir**, steg for steg: fra en midtstilt boks med tre bilder, via klikk, variabler og `Math.random()`, til et spill som avgjør hvem som vant. Med «prøv selv først»-oppgaver, skjermbilder underveis og en flashy versjon der du spiller best av 3, 5 eller 7. [Les guide](./guider/javascript/stein-saks-papir/README.md) · [Se demo](https://www.hausnes.no/webutvikling/guider/javascript/stein-saks-papir/flashy/index.html)
+- **Kakeklikker**, steg for steg: samme start som stein, saks, papir, men et helt annet spill. Klikk på tid, kake som blir spist, rekord som huskes med `localStorage`, og byggeklosser til oppgraderinger og automatisk klikking. [Les guide](./guider/javascript/kakeklikker/README.md) · [Se demo](https://www.hausnes.no/webutvikling/guider/javascript/kakeklikker/steg-5/index.html)
 - **Oppgaver** i JS. [Se oppgaver](./oppgaver/oppgaver%20-%20js.md)
 
 ### Node JS

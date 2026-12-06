@@ -1,0 +1,37 @@
+/* Hele siden: midtstill boksen både bortover og nedover */
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #fdf1e7;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Den hvite boksen i midten */
+main {
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+#kake {
+    width: 200px;
+}
+
+/* Her skal vi skrive ut poengene med JavaScript */
+#utskrift {
+    font-size: 1.4em;
+    font-weight: bold;
+}
+
+/* Nytt i steg 2: vis at kaken kan klikkes på */
+#kake {
+    cursor: pointer;
+    user-select: none; /* Hindrer at bildet blir markert (blått) når vi klikker fort */
+}

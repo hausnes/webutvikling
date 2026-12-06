@@ -1,0 +1,72 @@
+/* Hele siden: midtstill boksen både bortover og nedover */
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #fdf1e7;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Den hvite boksen i midten */
+main {
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+#kake {
+    width: 200px;
+}
+
+/* Her skal vi skrive ut poengene med JavaScript */
+#utskrift {
+    font-size: 1.4em;
+    font-weight: bold;
+}
+
+/* Nytt i steg 2: vis at kaken kan klikkes på */
+#kake {
+    cursor: pointer;
+    user-select: none; /* Hindrer at bildet blir markert (blått) når vi klikker fort */
+}
+
+/* Nytt i steg 3: kaken krymper litt mens vi holder museknappen nede */
+#kake {
+    transition: transform 0.1s;
+}
+
+#kake:active {
+    transform: scale(0.9);
+}
+
+/* Nytt i steg 4: tid og startknapp */
+#tid {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+button {
+    font-size: 1.1em;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 10px;
+    background-color: #e67e22;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ca6510;
+}
+
+/* Knappen er «disabled» (kan ikke trykkes på) mens spillet pågår */
+button:disabled {
+    background-color: #ccc;
+    cursor: default;
+}
