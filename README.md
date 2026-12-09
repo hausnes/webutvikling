@@ -36,8 +36,8 @@ Dette er et forsøk på å samle guider, oppgaver, løsningsforslag og eksempler
 
 ### Github
 - Hvordan sette opp GitHub, lage din egen nettside og publisere den slik at du (og andre) kan besøke den fra mobil, PC el.l.! [Les guide](./guider/github/guide%20-%20github%20og%20github%20desktop.md)
-- Github, samarbeid og branches: Hvordan bidra til andres prosjekter, og hvordan andre kan bidra til dine prosjekter. Hvordan jobbe med "branches". [Les guide](./guider/github/github%20-%20bidra%20og%20f%C3%A5%20bidrag.md)
-- Github og lisensiering: Hvilke regler gjelder, og brukes din kode for å trene opp KI-modeller?: [Les guide](./guider/github/guide%20-%20github%20og%20lisensiering.md)
+- **Samarbeid på GitHub**: bidra til andres prosjekter og få bidrag til dine egne, slik det gjøres i bransjen. Fork, branches, pull requests, issues, collaborators, kodegjennomgang og merge-konflikter, vist både i GitHub Desktop og med Git i terminalen. Inkluderer oppsett av SSH-nøkkel. [Les guide](./guider/github/github%20-%20bidra%20og%20f%C3%A5%20bidrag.md)
+- **GitHub og lisensiering**: hvilke regler gjelder når du legger ut kode, hvordan legger du til en lisens, og brukes koden din til å trene KI-modeller? [Les guide](./guider/github/guide%20-%20github%20og%20lisensiering.md) · Se også den generelle guiden om [åndsverk og opphavsrett](./guider/guide%20-%20%C3%A5ndsverk%20og%20opphavsrett.md).
 
 ### Databaser og SQL
 - **Datamodellering**, med gjennomgang av begreper, og eksempler på hvordan man kan modellere ulike tjenester. [Les guide](./guider/databaser/datamodellering/datamodellering.md)
@@ -56,6 +56,9 @@ Dette er et forsøk på å samle guider, oppgaver, løsningsforslag og eksempler
 
 ### GDPR
 - En kort guide til hvordan elever som lager en webapp kan følge GDPR, og hva de må tenke på. [Les guide](./guider/GDPR.md)
+
+### Åndsverk, opphavsrett og lisenser
+- **Åndsverk og opphavsrett**: hva er et åndsverk, hvilke regler gjelder, og hvordan velger du riktig lisens for det du lager? Med Creative Commons og kodelisenser, hvordan du bruker andres arbeid på riktig måte, hvem som tar vare på digital kulturarv, og oppgaver til refleksjon. [Les guide](./guider/guide%20-%20%C3%A5ndsverk%20og%20opphavsrett.md)
 
 ### TypeScript
 - Introduksjon til TypeScript, med eksempler og oppgaver. [Les guide](./guider/guide%20-%20typescript.md)

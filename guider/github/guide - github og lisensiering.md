@@ -2,6 +2,8 @@
 
 Når du laster opp koden din til Github, er det viktig å være klar over lisensiering og hvordan du ønsker at andre skal kunne bruke koden din. Her er noen viktige punkter å vurdere.
 
+> Dette er den praktiske delen for kode. Hva åndsverk, opphavsrett og lisenser er generelt, finner du i [Åndsverk, opphavsrett og lisenser](../guide%20-%20%C3%A5ndsverk%20og%20opphavsrett.md).
+
 ## Generelt om valgene dine, og gjeldende regler
 
 - **Eierskap**: Du beholder full opphavsrett til alt materiale du laster opp som du selv har skapt.
@@ -25,9 +27,13 @@ Du kan bruke GitHubs innebygde lisensvelger for å opprette en ny fil:
 - **Standard**: All kode i offentlige prosjekter brukes som treningsdata for GitHubs generative KI-modeller (utviklet i samarbeid med OpenAI og Microsoft).
 - **Valgfri utmelding (Opt-out)**: Fra 2026 har GitHub gjort det enklere å reservere seg. Du kan nå gå til Settings → Copilot og skroll ned til bunnen av denne siden for å tilpasse valget slik du ønsker. 
 
-![GitHub Copilot Settings](../bilder/github-ai-trening.png)
+![GitHub Copilot Settings](../../bilder/github-ai-trening.png)
 
-- **Tekniske grep**: Du kan også legge til en fil kalt .ai_exclude eller .aiignore i rotmappen på prosjektet ditt for å signalisere at innholdet ikke skal indekseres for trening.
+- **Tekniske grep?** Du kan komme over filer som `.aiignore`. Disse styrer hvilke filer enkelte KI-assistenter (f.eks. i en kodeeditor) skal se bort fra. De er *ikke* en garanti mot at offentlig kode brukes til trening. Vil du være sikker på at ingen ser koden, må repoet være privat.
+
+## Tankevekker
+
+Les [kode24: 8 risikoer ved GitHub og andre kodehus](https://www.kode24.no/artikkel/8-risikoer-ved-github-og-andre-kodehus/112931). Hvilke av risikoene gjelder for deg og prosjektene dine?
 
 ## Oppgaver
 Finn ut hvordan disse punktene blir håndtert i konkurrende plattformer som: 
