@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="nb">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Postruta</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 1rem;
+            font: 1rem/1.5 system-ui, sans-serif;
+            color: #172f2e;
+            background: #f0f6f3;
+        }
+        main {
+            max-width: 36rem;
+            margin: 2rem auto;
+            padding: clamp(1rem, 4vw, 2rem);
+            border: 1px solid #758b85;
+            border-radius: 1rem;
+            background: #fff;
+        }
+        h1 { margin: 0; font-size: 2.5rem; }
+        h2 { margin-bottom: .5rem; }
+        #status {
+            border-inline-start: .25rem solid #176653;
+            padding-inline-start: .75rem;
+        }
+        #ruter:not([hidden]) { display: grid; gap: .75rem; }
+        button {
+            min-height: 2.75rem;
+            padding: .5rem .75rem;
+            border: 2px solid #176653;
+            border-radius: .5rem;
+            color: #fff;
+            background: #176653;
+            font: inherit;
+            text-align: start;
+        }
+        button:hover:enabled { background: #104d3e; }
+        button:focus-visible { outline: 3px solid #bb5513; outline-offset: 3px; }
+        button:disabled { color: #435653; background: #edf2ef; border-color: #758b85; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Postruta</h1>
+        <p>Lever tre pakker på høyst sju minutter. Du kan bruke én snarvei på hele ruta. Tida går bare når du velger vei.</p>
+        <h2 id="stopp">Neste stopp</h2>
+        <p id="status" role="status"></p>
+        <div id="ruter">
+            <button id="hovedvei" type="button">Hovedvei</button>
+            <button id="snarvei" type="button">Snarvei</button>
+        </div>
+        <button id="startPåNytt" type="button" hidden>Start på nytt</button>
+    </main>
+    <script>
+        const tidsgrense = 7
+        const stopp = [
+            { navn: 'Bakeriet', hovedvei: 2, snarvei: 1 },
+            { navn: 'Verkstedet', hovedvei: 5, snarvei: 2 },
+            { navn: 'Biblioteket', hovedvei: 3, snarvei: 1 },
+        ]
+
+        const overskrift = document.querySelector('#stopp')
+        const statusfelt = document.querySelector('#status')
+        const ruter = document.querySelector('#ruter')
+        const hovedvei = document.querySelector('#hovedvei')
+        const snarvei = document.querySelector('#snarvei')
+        const startPåNytt = document.querySelector('#startPåNytt')
+
+        let minutterBrukt = 0
+        let pakkerLevert = 0
+        let snarveiBrukt = false
+
+        function visStopp(melding) {
+            const neste = stopp[pakkerLevert]
+            overskrift.textContent = `Neste stopp: ${neste.navn}`
+            statusfelt.textContent = `${melding} Neste stopp er ${neste.navn.toLowerCase()}. `
+                + `${pakkerLevert} av ${stopp.length} pakker levert. ${minutterBrukt} av ${tidsgrense} minutter brukt.`
+            hovedvei.textContent = `Hovedvei · ${formatTid(neste.hovedvei)}`
+            snarvei.textContent = snarveiBrukt ? 'Snarveien er brukt' : `Snarvei · ${formatTid(neste.snarvei)}`
+            snarvei.disabled = snarveiBrukt
+        }
+
+        function formatTid(minutter) {
+            return minutter === 1 ? '1 minutt' : `${minutter} minutter`
+        }
+
+        function avslutt(vant) {
+            overskrift.textContent = 'Resultat'
+            const resultat = vant ? 'Alle pakker framme!' : 'Tida strakk ikke til.'
+            statusfelt.textContent = `${resultat} ${pakkerLevert} av ${stopp.length} pakker levert. `
+                + `${minutterBrukt} av ${tidsgrense} minutter brukt.`
+            ruter.hidden = true
+            startPåNytt.hidden = false
+            startPåNytt.focus()
+        }
+
+        function velgVei(vei) {
+            const neste = stopp[pakkerLevert]
+            minutterBrukt += neste[vei]
+            if (minutterBrukt > tidsgrense) {
+                avslutt(false)
+                return
+            }
+
+            pakkerLevert += 1
+            if (pakkerLevert === stopp.length) {
+                avslutt(true)
+                return
+            }
+
+            if (vei === 'snarvei') {
+                snarveiBrukt = true
+            }
+            visStopp(`Pakke levert til ${neste.navn.toLowerCase()}.`)
+            if (vei === 'snarvei') {
+                hovedvei.focus()
+            }
+        }
+
+        hovedvei.addEventListener('click', () => velgVei('hovedvei'))
+        snarvei.addEventListener('click', () => velgVei('snarvei'))
+        startPåNytt.addEventListener('click', () => {
+            minutterBrukt = 0
+            pakkerLevert = 0
+            snarveiBrukt = false
+            visStopp('Du er tilbake ved start.')
+            ruter.hidden = false
+            startPåNytt.hidden = true
+            hovedvei.focus()
+        })
+
+        visStopp('Velg en vei.')
+    </script>
+</body>
+</html>
