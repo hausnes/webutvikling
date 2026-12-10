@@ -543,3 +543,28 @@ Tips til vidare arbeid:
 - Lag ein "beste av 3" modus, der spelet held fram til ein av partane har vunne 3 gonger.
 
 Løysingsforslag: [Stein, saks, papir](../eksempel/js/js-stein-saks-papir-avansert/)
+
+## 37. Postruta – valg og spilltilstand
+
+Lag et nettleserspill der spilleren skal levere tre pakker før det har gått mer enn sju minutter. Tida går én gang per veivalg. Det er bare mulig å ta én snarvei på hele ruta.
+
+| Stopp | Hovedvei | Snarvei |
+| --- | ---: | ---: |
+| Bakeriet | 2 min | 1 min |
+| Verkstedet | 5 min | 2 min |
+| Biblioteket | 3 min | 1 min |
+
+1. Lagre stoppene i en array med objekter. Hvert objekt har et navn og en tidskostnad for hver vei.
+2. Lagre hvor mange pakker som er levert, hvor mange minutter som er brukt og om snarveien er brukt. Disse variablene utgjør spillets tilstand.
+3. Lag en knapp for hver vei og oppdater tilstanden når spilleren velger. Vis neste stopp og hvor mye tid som er brukt. Når snarveien er brukt, skal knappen for den være deaktivert.
+4. Avslutt når alle pakkene er levert innen sju minutter, eller når tida går over grensa. Gi spilleren en knapp som nullstiller alle tre variablene og starter ruta på nytt.
+
+### Prøv og sjekk
+
+- Hovedvei → snarvei → hovedvei skal gi tre leverte pakker på nøyaktig sju minutter.
+- Snarvei → hovedvei → hovedvei skal overskride tidsgrensa. Den siste pakka skal fortsatt være ulevert.
+- Etter «Start på nytt» skal begge veiene være tilgjengelige igjen. Spill en hel runde med Tab, Enter og mellomrom, og sjekk at det alltid er synlig hvilken knapp som har fokus.
+
+Videre arbeid: Endre én tidskostnad, og regn ut om du nå har flere mulige løsninger. Prøv deretter rutene som nettopp ble mulige eller umulige.
+
+[Løysingsforslag](./løsningsforslag/postruta/index.html)
