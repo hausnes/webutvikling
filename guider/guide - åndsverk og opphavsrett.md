@@ -270,7 +270,7 @@ Finn en tankevekkende, interessant, morsom, trist eller oppløftende sak som han
 - Hvem eide rettighetene, og hvem ville bruke verket?
 - Hva sier loven, og hva synes *du* er rettferdig? Er det det samme?
 
-Eksempel: Lærerens favorittsak: [LENKE]
+Eksempel: Lærerens favorittsak: [Apen tok kameraet, men hvem eier bildet](https://www.tek.no/nyheter/nyhet/i/e8yWB9/apen-tok-kameraet-men-hvem-eier-bildet)
 
 Søkeord som kan hjelpe: *opphavsrett dom*, *plagiat musikk*, *sampling rettssak*, *KI opphavsrett*, *meme opphavsrett*, *open source lisensbrudd*.
 
